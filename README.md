@@ -29,7 +29,7 @@ Download the APK from [Releases](https://github.com/Victorious93/victorspoof/rel
 
 ## Permissions
 
-`RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS`, `READ_CONTACTS`, `MANAGE_OWN_CALLS`, `CALL_PHONE`, `READ_CALL_LOG`, `WRITE_CALL_LOG`, `PROCESS_OUTGOING_CALLS`, `SEND_SMS`, `READ_SMS`, `READ_PHONE_NUMBERS`, `POST_NOTIFICATIONS`, `FOREGROUND_SERVICE` (microphone), `INTERNET` and `ACCESS_NETWORK_STATE`. No root required.
+`RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS`, `READ_CONTACTS` (contact picker only), `MANAGE_OWN_CALLS`, `POST_NOTIFICATIONS`, `FOREGROUND_SERVICE` (microphone), `INTERNET` and `ACCESS_NETWORK_STATE`. The manifest strips call-phone, call-log, outgoing-call, SMS and phone-number permissions with `tools:node="remove"`, so none of them is requested. No root required.
 
 - Full how-to manual: [docs/MANUAL.md](docs/MANUAL.md) (also in-app under **Help**)
 
