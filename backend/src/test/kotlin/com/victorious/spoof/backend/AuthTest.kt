@@ -31,10 +31,10 @@ class AuthTest {
 
     @Test fun signupLoginAndDuplicate() {
         val s = svc()
-        assertIs<AuthResult.Ok>(s.signup("Don@Example.com", "correct horse battery", true, true, ip))
-        assertEquals(AuthResult.Fail(409, "email_taken"), s.signup("don@example.com", "another long pass", true, true, ip))
-        assertIs<AuthResult.Ok>(s.login("DON@example.com", "correct horse battery", ip))
-        assertEquals(AuthResult.Fail(401, "invalid_credentials"), s.login("don@example.com", "nope nope nope", ip))
+        assertIs<AuthResult.Ok>(s.signup("Alex@Example.com", "correct horse battery", true, true, ip))
+        assertEquals(AuthResult.Fail(409, "email_taken"), s.signup("alex@example.com", "another long pass", true, true, ip))
+        assertIs<AuthResult.Ok>(s.login("ALEX@example.com", "correct horse battery", ip))
+        assertEquals(AuthResult.Fail(401, "invalid_credentials"), s.login("alex@example.com", "nope nope nope", ip))
         assertEquals(AuthResult.Fail(401, "invalid_credentials"), s.login("ghost@example.com", "nope nope nope", ip))
     }
 
@@ -45,14 +45,14 @@ class AuthTest {
 
     @Test fun loginBruteForceLimited() {
         val s = svc()
-        s.signup("don@example.com", "correct horse battery", true, true, ip)
-        repeat(5) { assertEquals(AuthResult.Fail(401, "invalid_credentials"), s.login("don@example.com", "bad guess $it", ip)) }
-        assertEquals(AuthResult.Fail(429, "too_many_attempts"), s.login("don@example.com", "bad guess 6", ip))
+        s.signup("alex@example.com", "correct horse battery", true, true, ip)
+        repeat(5) { assertEquals(AuthResult.Fail(401, "invalid_credentials"), s.login("alex@example.com", "bad guess $it", ip)) }
+        assertEquals(AuthResult.Fail(429, "too_many_attempts"), s.login("alex@example.com", "bad guess 6", ip))
     }
 
     @Test fun refreshRotatesAndIsSingleUse() {
         val s = svc()
-        val a = s.signup("don@example.com", "correct horse battery", true, true, ip) as AuthResult.Ok
+        val a = s.signup("alex@example.com", "correct horse battery", true, true, ip) as AuthResult.Ok
         val b = s.refresh(a.refreshToken) as AuthResult.Ok
         assertNotEquals(a.refreshToken, b.refreshToken)
         assertEquals(AuthResult.Fail(401, "invalid_refresh"), s.refresh(a.refreshToken))
@@ -83,7 +83,7 @@ class AuthTest {
         val expired = JWT.create().withIssuer("victorspoof").withSubject("x").withClaim("typ", "access")
             .withExpiresAt(Date(System.currentTimeMillis() - 120_000)).sign(Algorithm.HMAC256(TEST_JWT.secret))
         assertEquals(HttpStatusCode.Unauthorized, client.get("/v1/me") { bearerAuth(expired) }.status)
-        val r = client.json("/v1/auth/signup", """{"email":"don@example.com","password":"correct horse battery","ageAttested18":true,"disclaimerAccepted":true}""")
+        val r = client.json("/v1/auth/signup", """{"email":"alex@example.com","password":"correct horse battery","ageAttested18":true,"disclaimerAccepted":true}""")
         val refresh = field(r.bodyAsText(), "refreshToken")!!
         assertEquals(HttpStatusCode.Unauthorized, client.get("/v1/me") { bearerAuth(refresh) }.status)
         val access = field(r.bodyAsText(), "accessToken")!!

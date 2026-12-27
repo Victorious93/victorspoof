@@ -40,7 +40,7 @@ suspend fun HttpClient.json(path: String, body: String, bearer: String? = null):
 }
 
 /** Signs up, accepts the AUP and returns the access token. */
-suspend fun HttpClient.onboard(email: String = "don@example.com"): String {
+suspend fun HttpClient.onboard(email: String = "alex@example.com"): String {
     val r = json("/v1/auth/signup", """{"email":"$email","password":"correct horse battery","ageAttested18":true,"disclaimerAccepted":true}""")
     check(r.status == HttpStatusCode.Created) { r.bodyAsText() }
     val token = field(r.bodyAsText(), "accessToken")!!
