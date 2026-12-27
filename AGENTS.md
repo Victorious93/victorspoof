@@ -15,7 +15,11 @@ Shared fleet standard: [victorious-fleet CLAUDE.md](https://github.com/Victoriou
 
 Concrete work an agent can pick up. Re-check the default branch, open pull requests, and these sources before starting, because another agent may already be on the item.
 
-- No open issue is filed. Read `ROADMAP.md`, `README.md` and the open pull requests, then pick the next unfinished item recorded there and name it in your pull request.
+- P1: Fail closed without `VS_JWT_SECRET` outside dev (from `ROADMAP.md`)
+- P2: Backend container and run guide (from `ROADMAP.md`)
+- P3: Device and live-call check (from `ROADMAP.md`)
+- P4: Bridge tests for pairing and replay (from `ROADMAP.md`)
+- P5: Release 0.2.0 (from `ROADMAP.md`)
 
 ## Fleet rules for coding agents
 
