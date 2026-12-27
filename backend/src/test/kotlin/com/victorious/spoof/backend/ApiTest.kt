@@ -21,7 +21,7 @@ class ApiTest {
 
     @Test fun fullFlowAndTokenWithoutCredsIs503() = testApplication {
         application { module(testServices()) }
-        val r = client.json("/v1/auth/signup", """{"email":"don@example.com","password":"correct horse battery","ageAttested18":true,"disclaimerAccepted":true}""")
+        val r = client.json("/v1/auth/signup", """{"email":"alex@example.com","password":"correct horse battery","ageAttested18":true,"disclaimerAccepted":true}""")
         val token = field(r.bodyAsText(), "accessToken")!!
         val noAup = client.json("/v1/calls/authorize", """{"target":"+14155550100","mode":"POOL"}""", token)
         assertEquals(HttpStatusCode.Forbidden, noAup.status)
